@@ -1,0 +1,170 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Control 1 - Métodos Numéricos}
+\author{LUKAS JESUS ADRIANZEN HERRERA}
+\date{August 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection*{a) Demostración de las identidades B y C}
+
+\paragraph{Identidad B (factorizada).}
+Basta expandir el producto:
+\[
+(a-b)(a^2+ab+b^2)
+= a^3+a^2b+ab^2 - a^2b - ab^2 - b^3
+= a^3 - b^3.
+\]
+Por lo tanto,
+\[
+a^3-b^3 = (a-b)(a^2+ab+b^2). \qquad \blacksquare
+\]
+
+\paragraph{Identidad C (simétrica).}
+Partimos de la identidad B y mostramos que el factor cuadrático
+$a^2+ab+b^2$ se puede reescribir en términos de $m=\tfrac{a+b}{2}$ y $d=a-b$.
+
+Calculamos:
+\[
+3\left(\frac{a+b}{2}\right)^2 + \frac{(a-b)^2}{4}
+= \frac{3(a+b)^2 + (a-b)^2}{4}.
+\]
+
+Expandiendo el numerador:
+\[
+3(a+b)^2 + (a-b)^2
+= 3(a^2+2ab+b^2) + (a^2-2ab+b^2)
+= 4a^2 + 4ab + 4b^2.
+\]
+
+Luego,
+\[
+3\left(\frac{a+b}{2}\right)^2 + \frac{(a-b)^2}{4}
+= \frac{4a^2+4ab+4b^2}{4}
+= a^2+ab+b^2.
+\]
+
+Sustituyendo en la identidad B:
+\[
+a^3-b^3 = (a-b)(a^2+ab+b^2)
+= (a-b)\left[3\left(\frac{a+b}{2}\right)^2 + \frac{(a-b)^2}{4}\right]. \qquad \blacksquare
+\]
+
+\subsection*{1(b). Descomposición en funciones elementales}
+ 
+Notación: $x^{(i)}$ es el valor escalar calculado en la etapa $i$; cada $\varphi^{(i)}$ puede leer, además de $x^{(i)}$, cualquier valor previo en la trayectoria (el estado efectivo conserva todo lo necesario). Los $\psi^{(i)}$ se obtienen sustituyendo hacia atrás.
+ 
+\subsubsection*{A. Directo ($r+1 = 5$)}
+ 
+\begin{align*}
+\varphi^{(0)}(a,b) &= u=a^2, &
+\varphi^{(1)}(u,a) &= v=ua, &
+\varphi^{(2)}(b) &= w=b^2, \\
+\varphi^{(3)}(w,b) &= z=wb, &
+\varphi^{(4)}(v,z) &= y_A=v-z.
+\end{align*}
+ 
+\begin{align*}
+\psi^{(4)} &= v-z, &
+\psi^{(3)} &= v-wb, &
+\psi^{(2)} &= v-b^3, \\
+\psi^{(1)} &= ua-b^3, &
+\psi^{(0)} &= a^3-b^3.
+\end{align*}
+ 
+\subsubsection*{B. Factorizado ($r+1 = 7$)}
+ 
+\begin{align*}
+\varphi^{(0)}(a,b) &= d=a-b, &
+\varphi^{(1)}(a) &= u=a^2, &
+\varphi^{(2)}(a,b) &= v=ab, \\
+\varphi^{(3)}(b) &= w=b^2, &
+\varphi^{(4)}(u,v) &= s=u+v, &
+\varphi^{(5)}(s,w) &= t=s+w, \\
+\varphi^{(6)}(d,t) &= y_B=dt.
+\end{align*}
+ 
+\begin{align*}
+\psi^{(6)} &= dt, &
+\psi^{(5)} &= d(s+w), &
+\psi^{(4)} &= d(u+v+w), \\
+\psi^{(3)} &= d(u+v+b^2), &
+\psi^{(2)} &= d(u+ab+b^2), &
+\psi^{(1)} &= d(a^2+ab+b^2), \\
+\psi^{(0)} &= (a-b)(a^2+ab+b^2) = a^3-b^3.
+\end{align*}
+ 
+\subsection*{C. Simétrico ($r+1 = 8$)}
+ 
+\begin{align*}
+\varphi^{(0)}(a,b) &= m=\tfrac{a+b}{2}, &
+\varphi^{(1)}(a,b) &= d=a-b, &
+\varphi^{(2)}(m) &= u=m^2, \\
+\varphi^{(3)}(u) &= v=3u, &
+\varphi^{(4)}(d) &= w=d^2, &
+\varphi^{(5)}(w) &= z=\tfrac{w}{4}, \\
+\varphi^{(6)}(v,z) &= s=v+z, &
+\varphi^{(7)}(d,s) &= y_C=ds.
+\end{align*}
+ 
+\begin{align*}
+\psi^{(7)} &= ds, &
+\psi^{(6)} &= d(v+z), &
+\psi^{(5)} &= d\big(v+\tfrac{w}{4}\big), \\
+\psi^{(4)} &= d\big(v+\tfrac{d^2}{4}\big), &
+\psi^{(3)} &= d\big(3u+\tfrac{d^2}{4}\big), &
+\psi^{(2)} &= d\big(3m^2+\tfrac{d^2}{4}\big), \\
+\psi^{(1)} &= (a-b)\Big(3m^2+\tfrac{(a-b)^2}{4}\Big), &
+\psi^{(0)} &= (a-b)\Big(3\big(\tfrac{a+b}{2}\big)^2+\tfrac{(a-b)^2}{4}\Big) = a^3-b^3.
+\end{align*}
+
+\subsection{Cálculo de Jacobianas y funciones de mapeo remanente}
+
+Cálculo de jacobianos (variable adjunta $\psi$) respecto a las variables de las que dependen explícitamente son:
+
+\subsubsection{Algoritmo A}
+
+\begin{align*}
+J_{\psi^{(4)}} &= \begin{bmatrix} \dfrac{\partial \psi^{(4)}}{\partial v} & \dfrac{\partial \psi^{(4)}}{\partial z} \end{bmatrix} = \begin{bmatrix} 1 & -1 \end{bmatrix}, \quad \psi^{(4)} = v - z \\[2mm]
+J_{\psi^{(3)}} &= \begin{bmatrix} \dfrac{\partial \psi^{(3)}}{\partial v} & \dfrac{\partial \psi^{(3)}}{\partial w} & \dfrac{\partial \psi^{(3)}}{\partial b} \end{bmatrix} = \begin{bmatrix} 1 & -b & -w \end{bmatrix}, \quad \psi^{(3)} = v - wb \\[2mm]
+J_{\psi^{(2)}} &= \begin{bmatrix} \dfrac{\partial \psi^{(2)}}{\partial v} & \dfrac{\partial \psi^{(2)}}{\partial b} \end{bmatrix} = \begin{bmatrix} 1 & -3b^2 \end{bmatrix}, \quad \psi^{(2)} = v - b^3 \\[2mm]
+J_{\psi^{(1)}} &= \begin{bmatrix} \dfrac{\partial \psi^{(1)}}{\partial u} & \dfrac{\partial \psi^{(1)}}{\partial a} & \dfrac{\partial \psi^{(1)}}{\partial b} \end{bmatrix} = \begin{bmatrix} a & u & -3b^2 \end{bmatrix}, \quad \psi^{(1)} = ua - b^3 \\[2mm]
+J_{\psi^{(0)}} &= \begin{bmatrix} \dfrac{\partial \psi^{(0)}}{\partial a} & \dfrac{\partial \psi^{(0)}}{\partial b} \end{bmatrix} = \begin{bmatrix} 3a^2 & -3b^2 \end{bmatrix}, \quad \psi^{(0)} = a^3 - b^3
+\end{align*}
+
+\subsubsection{Algortimo B}
+
+\begin{align*}
+J_{\psi^{(6)}} &= \begin{bmatrix} \dfrac{\partial \psi^{(6)}}{\partial d} & \dfrac{\partial \psi^{(6)}}{\partial t} \end{bmatrix} = \begin{bmatrix} t & d \end{bmatrix}, \quad \psi^{(6)} = dt \\[2mm]
+J_{\psi^{(5)}} &= \begin{bmatrix} \dfrac{\partial \psi^{(5)}}{\partial d} & \dfrac{\partial \psi^{(5)}}{\partial s} & \dfrac{\partial \psi^{(5)}}{\partial w} \end{bmatrix} = \begin{bmatrix} s+w & d & d \end{bmatrix}, \quad \psi^{(5)} = d(s+w) \\[2mm]
+J_{\psi^{(4)}} &= \begin{bmatrix} \dfrac{\partial \psi^{(4)}}{\partial d} & \dfrac{\partial \psi^{(4)}}{\partial u} & \dfrac{\partial \psi^{(4)}}{\partial v} & \dfrac{\partial \psi^{(4)}}{\partial w} \end{bmatrix} = \begin{bmatrix} u+v+w & d & d & d \end{bmatrix}, \quad \psi^{(4)} = d(u+v+w) \\[2mm]
+J_{\psi^{(3)}} &= \begin{bmatrix} \dfrac{\partial \psi^{(3)}}{\partial d} & \dfrac{\partial \psi^{(3)}}{\partial u} & \dfrac{\partial \psi^{(3)}}{\partial v} & \dfrac{\partial \psi^{(3)}}{\partial b} \end{bmatrix} = \begin{bmatrix} u+v+b^2 & d & d & 2bd \end{bmatrix}, \quad \psi^{(3)} = d(u+v+b^2) \\[2mm]
+J_{\psi^{(2)}} &= \begin{bmatrix} \dfrac{\partial \psi^{(2)}}{\partial d} & \dfrac{\partial \psi^{(2)}}{\partial u} & \dfrac{\partial \psi^{(2)}}{\partial a} & \dfrac{\partial \psi^{(2)}}{\partial b} \end{bmatrix} = \begin{bmatrix} u+ab+b^2 & d & bd & (a+2b)d \end{bmatrix}, \quad \psi^{(2)} = d(u+ab+b^2) \\[2mm]
+J_{\psi^{(1)}} &= \begin{bmatrix} \dfrac{\partial \psi^{(1)}}{\partial d} & \dfrac{\partial \psi^{(1)}}{\partial a} & \dfrac{\partial \psi^{(1)}}{\partial b} \end{bmatrix} = \begin{bmatrix} a^2+ab+b^2 & (2a+b)d & (a+2b)d \end{bmatrix}, \quad \psi^{(1)} = d(a^2+ab+b^2) \\[2mm]
+J_{\psi^{(0)}} &= \begin{bmatrix} \dfrac{\partial \psi^{(0)}}{\partial a} & \dfrac{\partial \psi^{(0)}}{\partial b} \end{bmatrix} = \begin{bmatrix} 3a^2 & -3b^2 \end{bmatrix}, \quad \psi^{(0)} = a^3 - b^3
+\end{align*}
+
+\subsection{Algoritmo C}
+
+\begin{align*}
+J_{\psi^{(7)}} &= \begin{bmatrix} \dfrac{\partial \psi^{(7)}}{\partial d} & \dfrac{\partial \psi^{(7)}}{\partial s} \end{bmatrix} = \begin{bmatrix} s & d \end{bmatrix}, \quad \psi^{(7)} = ds \\[2mm]
+J_{\psi^{(6)}} &= \begin{bmatrix} \dfrac{\partial \psi^{(6)}}{\partial d} & \dfrac{\partial \psi^{(6)}}{\partial v} & \dfrac{\partial \psi^{(6)}}{\partial z} \end{bmatrix} = \begin{bmatrix} v+z & d & d \end{bmatrix}, \quad \psi^{(6)} = d(v+z) \\[2mm]
+J_{\psi^{(5)}} &= \begin{bmatrix} \dfrac{\partial \psi^{(5)}}{\partial d} & \dfrac{\partial \psi^{(5)}}{\partial v} & \dfrac{\partial \psi^{(5)}}{\partial w} \end{bmatrix} = \begin{bmatrix} v+\dfrac{w}{4} & d & \dfrac{d}{4} \end{bmatrix}, \quad \psi^{(5)} = d\left(v+\dfrac{w}{4}\right) \\[2mm]
+J_{\psi^{(4)}} &= \begin{bmatrix} \dfrac{\partial \psi^{(4)}}{\partial d} & \dfrac{\partial \psi^{(4)}}{\partial v} \end{bmatrix} = \begin{bmatrix} v+\dfrac{3d^2}{4} & d \end{bmatrix}, \quad \psi^{(4)} = d\left(v+\dfrac{d^2}{4}\right) \\[2mm]
+J_{\psi^{(3)}} &= \begin{bmatrix} \dfrac{\partial \psi^{(3)}}{\partial d} & \dfrac{\partial \psi^{(3)}}{\partial u} \end{bmatrix} = \begin{bmatrix} 3u+\dfrac{3d^2}{4} & 3d \end{bmatrix}, \quad \psi^{(3)} = d\left(3u+\dfrac{d^2}{4}\right) \\[2mm]
+J_{\psi^{(2)}} &= \begin{bmatrix} \dfrac{\partial \psi^{(2)}}{\partial d} & \dfrac{\partial \psi^{(2)}}{\partial m} \end{bmatrix} = \begin{bmatrix} 3m^2+\dfrac{3d^2}{4} & 6md \end{bmatrix}, \quad \psi^{(2)} = d\left(3m^2+\dfrac{d^2}{4}\right) \\[2mm]
+J_{\psi^{(1)}} &= \begin{bmatrix} \dfrac{\partial \psi^{(1)}}{\partial a} & \dfrac{\partial \psi^{(1)}}{\partial b} & \dfrac{\partial \psi^{(1)}}{\partial m} \end{bmatrix} = \begin{bmatrix} 3m^2+\dfrac{3(a-b)^2}{4} & -\left(3m^2+\dfrac{3(a-b)^2}{4}\right) & 6m(a-b) \end{bmatrix}, \\
+&\qquad \psi^{(1)} = (a-b)\left(3m^2+\dfrac{(a-b)^2}{4}\right) \\[2mm]
+J_{\psi^{(0)}} &= \begin{bmatrix} \dfrac{\partial \psi^{(0)}}{\partial a} & \dfrac{\partial \psi^{(0)}}{\partial b} \end{bmatrix} = \begin{bmatrix} 3a^2 & -3b^2 \end{bmatrix}, \quad \psi^{(0)} = (a-b)\left(3\left(\dfrac{a+b}{2}\right)^2+\dfrac{(a-b)^2}{4}\right) = a^3-b^3
+\end{align*}
+
+\end{document}
