@@ -15,7 +15,7 @@ La práctica tiene dos partes de 45 minutos cada una. La Parte I se resuelve a m
 Una inversión rinde una tasa efectiva $r > 0$ a lo largo de $n = 120$ periodos. Su rendimiento acumulado, descontando el capital inicial, es
 
 ```math
-F(r) = (1 + r)^n - 1 = \operatorname{expm1}\big(n \operatorname{log1p}(r)\big).
+F(r) = (1 + r)^n - 1 = \mathrm{expm1}\big(n \, \mathrm{log1p}(r)\big).
 ```
 
 Se comparan dos secuencias de cálculo:
@@ -29,7 +29,7 @@ s \leftarrow 1 + r, \qquad p \leftarrow s^n, \qquad y_A \leftarrow p - 1.
 **Algoritmo B (estable):**
 
 ```math
-\ell \leftarrow \operatorname{log1p}(r), \qquad v \leftarrow n\ell, \qquad y_B \leftarrow \operatorname{expm1}(v).
+\ell \leftarrow \mathrm{log1p}(r), \qquad v \leftarrow n\ell, \qquad y_B \leftarrow \mathrm{expm1}(v).
 ```
 
 Para cada función elemental $\phi$ se usa el modelo de error
