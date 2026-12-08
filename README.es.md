@@ -1,4 +1,5 @@
 # Métodos Numéricos: trabajos del curso
+🌐 [English](./README.md) | **Español**
 
 Repositorio con los controles, prácticas calificadas y el trabajo grupal desarrollados en el curso **Métodos Numéricos 130146-A** (ciclo 2026-2), de la Facultad de Economía de la Universidad del Pacífico.
 
